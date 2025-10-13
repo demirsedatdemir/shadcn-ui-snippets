@@ -10,18 +10,19 @@ This extension provides snippets to easily add shadcn/ui components to your proj
 
 ## How it works
 
-| Snippet           | Description                                |
-| ----------------- | ------------------------------------------ |
-| `cn-help`         | How to use shadcn/ui snippets             |
-| `cni-[component]` | Adds imports for the component            |
-| `cnx-[component]` | Adds jsx/tsx code for the component       |
-| `cnp-[component]` | Adds page-based components (like form)    |
+| Snippet           | Description                            |
+| ----------------- | -------------------------------------- |
+| `cn-help`         | How to use shadcn/ui snippets          |
+| `cni-[component]` | Adds imports for the component         |
+| `cnx-[component]` | Adds jsx/tsx code for the component    |
+| `cnp-[component]` | Adds page-based components (like form) |
 
 ## Usage
 
 ### 1. Importing and Using Components
 
 For example, for the `Alert` component:
+
 - Type `cni-alert` to add import statements
 - Type `cnx-alert` to add component usage code
 
@@ -29,7 +30,7 @@ For example, for the `Alert` component:
 
 ```tsx
 // cni-alert
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 // cnx-alert
 <Alert>
@@ -37,7 +38,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
   <AlertDescription>
     You can add components and dependencies to your app using the cli.
   </AlertDescription>
-</Alert>
+</Alert>;
 ```
 
 ### 2. Page-Based Components
@@ -46,13 +47,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 ```tsx
 // cnp-form
-"use client"
+"use client";
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import * as z from "zod"
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -61,14 +62,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
   username: z.string().min(2, {
     message: "Username must be at least 2 characters.",
   }),
-})
+});
 
 export default function Page() {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -76,11 +77,11 @@ export default function Page() {
     defaultValues: {
       username: "",
     },
-  })
+  });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log(values)
-  }
+    console.log(values);
+  };
 
   return (
     <Form {...form}>
@@ -104,7 +105,7 @@ export default function Page() {
         <Button type="submit">Submit</Button>
       </form>
     </Form>
-  )
+  );
 }
 ```
 
@@ -167,7 +168,7 @@ export default function Page() {
 
 ## Source
 
-This extension is inspired by the [shadcn-ui-snippets](https://github.com/nrjdalal/shadcn-ui-snippets) project.
+This extension is inspired by the [shadcn-ui-snippets](https://github.com/tdsrmd/shadcn-ui-snippets) project.
 
 ## License
 
