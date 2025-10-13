@@ -119,6 +119,7 @@ export default function Page() {
 - Badge
 - Breadcrumb
 - Button
+- Button Group (NEW)
 - Calendar
 - Card
 - Carousel
@@ -131,10 +132,15 @@ export default function Page() {
 - Dialog
 - Drawer
 - Dropdown Menu
+- Empty (NEW)
+- Field (NEW)
 - Form
 - Hover Card
 - Input
+- Input Group (NEW)
 - Input OTP
+- Item (NEW)
+- Kbd (NEW)
 - Label
 - Menubar
 - Navigation Menu
@@ -150,6 +156,7 @@ export default function Page() {
 - Skeleton
 - Slider
 - Sonner Toast
+- Spinner (NEW)
 - Switch
 - Table
 - Tabs

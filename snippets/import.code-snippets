@@ -655,5 +655,111 @@
       "} from \"@/components/ui/tooltip\""
     ],
     "description": "https://ui.shadcn.com/docs/components/tooltip"
+  },
+  "Spinner": {
+    "prefix": [
+      "cni-spinner",
+      "shadcn-i-spinner"
+    ],
+    "body": [
+      "import { Spinner } from \"@/components/ui/spinner\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/spinner"
+  },
+  "Kbd": {
+    "prefix": [
+      "cni-kbd",
+      "shadcn-i-kbd"
+    ],
+    "body": [
+      "import { Kbd, KbdGroup } from \"@/components/ui/kbd\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/kbd"
+  },
+  "Button Group": {
+    "prefix": [
+      "cni-button-group",
+      "shadcn-i-button-group"
+    ],
+    "body": [
+      "import {",
+      "  ButtonGroup,",
+      "  ButtonGroupSeparator,",
+      "  ButtonGroupText,",
+      "} from \"@/components/ui/button-group\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/button-group"
+  },
+  "Input Group": {
+    "prefix": [
+      "cni-input-group",
+      "shadcn-i-input-group"
+    ],
+    "body": [
+      "import {",
+      "  InputGroup,",
+      "  InputGroupAddon,",
+      "  InputGroupButton,",
+      "  InputGroupInput,",
+      "  InputGroupText,",
+      "  InputGroupTextarea,",
+      "} from \"@/components/ui/input-group\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/input-group"
+  },
+  "Field": {
+    "prefix": [
+      "cni-field",
+      "shadcn-i-field"
+    ],
+    "body": [
+      "import {",
+      "  Field,",
+      "  FieldContent,",
+      "  FieldDescription,",
+      "  FieldError,",
+      "  FieldGroup,",
+      "  FieldLabel,",
+      "  FieldLegend,",
+      "  FieldSeparator,",
+      "  FieldSet,",
+      "  FieldTitle,",
+      "} from \"@/components/ui/field\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/field"
+  },
+  "Item": {
+    "prefix": [
+      "cni-item",
+      "shadcn-i-item"
+    ],
+    "body": [
+      "import {",
+      "  Item,",
+      "  ItemActions,",
+      "  ItemContent,",
+      "  ItemDescription,",
+      "  ItemMedia,",
+      "  ItemTitle,",
+      "} from \"@/components/ui/item\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/item"
+  },
+  "Empty": {
+    "prefix": [
+      "cni-empty",
+      "shadcn-i-empty"
+    ],
+    "body": [
+      "import {",
+      "  Empty,",
+      "  EmptyContent,",
+      "  EmptyDescription,",
+      "  EmptyHeader,",
+      "  EmptyMedia,",
+      "  EmptyTitle,",
+      "} from \"@/components/ui/empty\""
+    ],
+    "description": "https://ui.shadcn.com/docs/components/empty"
   }
 }

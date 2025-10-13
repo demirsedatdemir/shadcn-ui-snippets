@@ -1481,5 +1481,195 @@
       "</TooltipProvider>"
     ],
     "description": "https://ui.shadcn.com/docs/components/tooltip"
+  },
+  "Spinner": {
+    "prefix": [
+      "cnx-spinner",
+      "shadcn-x-spinner"
+    ],
+    "body": [
+      "<Spinner />"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/spinner"
+  },
+  "Spinner With Button": {
+    "prefix": [
+      "cnx-spinner-button",
+      "shadcn-x-spinner-button"
+    ],
+    "body": [
+      "<Button disabled>",
+      "  <Spinner />",
+      "  Loading...",
+      "</Button>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/spinner"
+  },
+  "Kbd": {
+    "prefix": [
+      "cnx-kbd",
+      "shadcn-x-kbd"
+    ],
+    "body": [
+      "<Kbd>Ctrl</Kbd>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/kbd"
+  },
+  "Kbd Group": {
+    "prefix": [
+      "cnx-kbd-group",
+      "shadcn-x-kbd-group"
+    ],
+    "body": [
+      "<KbdGroup>",
+      "  <Kbd>Ctrl</Kbd>",
+      "  <Kbd>B</Kbd>",
+      "</KbdGroup>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/kbd"
+  },
+  "Button Group": {
+    "prefix": [
+      "cnx-button-group",
+      "shadcn-x-button-group"
+    ],
+    "body": [
+      "<ButtonGroup>",
+      "  <Button>Button 1</Button>",
+      "  <Button>Button 2</Button>",
+      "  <Button>Button 3</Button>",
+      "</ButtonGroup>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/button-group"
+  },
+  "Button Group Vertical": {
+    "prefix": [
+      "cnx-button-group-vertical",
+      "shadcn-x-button-group-vertical"
+    ],
+    "body": [
+      "<ButtonGroup orientation=\"vertical\">",
+      "  <Button variant=\"outline\" size=\"icon\">1</Button>",
+      "  <Button variant=\"outline\" size=\"icon\">2</Button>",
+      "  <Button variant=\"outline\" size=\"icon\">3</Button>",
+      "</ButtonGroup>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/button-group"
+  },
+  "Input Group": {
+    "prefix": [
+      "cnx-input-group",
+      "shadcn-x-input-group"
+    ],
+    "body": [
+      "<InputGroup>",
+      "  <InputGroupAddon>$</InputGroupAddon>",
+      "  <InputGroupInput placeholder=\"0.00\" />",
+      "</InputGroup>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/input-group"
+  },
+  "Input Group Button": {
+    "prefix": [
+      "cnx-input-group-button",
+      "shadcn-x-input-group-button"
+    ],
+    "body": [
+      "<InputGroup>",
+      "  <InputGroupInput placeholder=\"Search...\" />",
+      "  <InputGroupButton>",
+      "    <Button>Search</Button>",
+      "  </InputGroupButton>",
+      "</InputGroup>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/input-group"
+  },
+  "Field": {
+    "prefix": [
+      "cnx-field",
+      "shadcn-x-field"
+    ],
+    "body": [
+      "<Field>",
+      "  <FieldLabel>Label</FieldLabel>",
+      "  <FieldContent>",
+      "    <Input />",
+      "  </FieldContent>",
+      "  <FieldDescription>Description text here.</FieldDescription>",
+      "</Field>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/field"
+  },
+  "Item": {
+    "prefix": [
+      "cnx-item",
+      "shadcn-x-item"
+    ],
+    "body": [
+      "<Item>",
+      "  <ItemContent>",
+      "    <ItemTitle>Item Title</ItemTitle>",
+      "    <ItemDescription>Item description goes here.</ItemDescription>",
+      "  </ItemContent>",
+      "  <ItemActions>",
+      "    <Button variant=\"outline\" size=\"sm\">Action</Button>",
+      "  </ItemActions>",
+      "</Item>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/item"
+  },
+  "Item Outline": {
+    "prefix": [
+      "cnx-item-outline",
+      "shadcn-x-item-outline"
+    ],
+    "body": [
+      "<Item variant=\"outline\">",
+      "  <ItemContent>",
+      "    <ItemTitle>Item Title</ItemTitle>",
+      "    <ItemDescription>Item description goes here.</ItemDescription>",
+      "  </ItemContent>",
+      "</Item>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/item"
+  },
+  "Empty": {
+    "prefix": [
+      "cnx-empty",
+      "shadcn-x-empty"
+    ],
+    "body": [
+      "<Empty>",
+      "  <EmptyContent>",
+      "    <EmptyHeader>",
+      "      <EmptyTitle>No results found</EmptyTitle>",
+      "      <EmptyDescription>",
+      "        Try adjusting your search or filter to find what you're looking for.",
+      "      </EmptyDescription>",
+      "    </EmptyHeader>",
+      "  </EmptyContent>",
+      "</Empty>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/empty"
+  },
+  "Empty With Media": {
+    "prefix": [
+      "cnx-empty-media",
+      "shadcn-x-empty-media"
+    ],
+    "body": [
+      "<Empty>",
+      "  <EmptyContent>",
+      "    <EmptyMedia>",
+      "      <EmptyIcon />",
+      "    </EmptyMedia>",
+      "    <EmptyHeader>",
+      "      <EmptyTitle>No data available</EmptyTitle>",
+      "      <EmptyDescription>Get started by creating a new item.</EmptyDescription>",
+      "    </EmptyHeader>",
+      "  </EmptyContent>",
+      "</Empty>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/empty"
   }
 }
