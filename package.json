@@ -1,0 +1,74 @@
+{
+  "name": "shadcn-ui-snippets",
+  "displayName": "shadcn/ui snippets",
+  "description": "Simply import and use shadcn-ui components in your project",
+  "version": "1.0.0",
+  "publisher": "tdsrmd",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.83.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "javascript snippets",
+    "nextjs snippets",
+    "react snippets",
+    "shadcn-ui-snippet",
+    "shadcn-ui-snippets",
+    "shadcn-ui",
+    "shadcn",
+    "shadcn/ui",
+    "shadcnui",
+    "snippet",
+    "snippets",
+    "typescript snippets",
+    "cursor",
+    "cursor ide"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/import.code-snippets"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/import.code-snippets"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/usage.code-snippets"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/usage.code-snippets"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/help.code-snippets"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/help.code-snippets"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/pages.code-snippets"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/pages.code-snippets"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tdsrmd/shadcn-ui-snippets"
+  },
+  "bugs": {
+    "url": "https://github.com/tdsrmd/shadcn-ui-snippets/issues"
+  },
+  "license": "MIT"
+}
