@@ -2,7 +2,7 @@
   "name": "shadcn-ui-snippets",
   "displayName": "shadcn/ui snippets",
   "description": "Simply import and use shadcn-ui components in your project",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tdsrmd",
   "icon": "icon.png",
   "engines": {
