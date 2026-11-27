@@ -175,7 +175,7 @@ export default function Page() {
 
 ## Source
 
-This extension is inspired by the [shadcn-ui-snippets](https://github.com/tdsrmd/shadcn-ui-snippets) project.
+This extension is inspired by the [shadcn-ui-snippets](https://github.com/demirsedatdemir/shadcn-ui-snippets) project.
 
 ## License
 
