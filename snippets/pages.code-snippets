@@ -1,6 +1,78 @@
 {
   "Form Page": {
-    "prefix": ["shadcn-page-form", "cnp-form"],
+    "prefix": [
+      "shadcn-page-form",
+      "cnp-form"
+    ],
+    "body": [
+      "\"use client\"",
+      "",
+      "import { zodResolver } from \"@hookform/resolvers/zod\"",
+      "import { Controller, useForm } from \"react-hook-form\"",
+      "import * as z from \"zod\"",
+      "",
+      "import { Button } from \"@/components/ui/button\"",
+      "import {",
+      "  Field,",
+      "  FieldDescription,",
+      "  FieldError,",
+      "  FieldGroup,",
+      "  FieldLabel,",
+      "} from \"@/components/ui/field\"",
+      "import { Input } from \"@/components/ui/input\"",
+      "",
+      "const formSchema = z.object({",
+      "  username: z.string().min(2, \"Username must be at least 2 characters.\"),",
+      "})",
+      "",
+      "export default function Page() {",
+      "  const form = useForm<z.infer<typeof formSchema>>({",
+      "    resolver: zodResolver(formSchema),",
+      "    defaultValues: {",
+      "      username: \"\",",
+      "    },",
+      "  })",
+      "",
+      "  function onSubmit(data: z.infer<typeof formSchema>) {",
+      "    console.log(data)",
+      "  }",
+      "",
+      "  return (",
+      "    <form onSubmit={form.handleSubmit(onSubmit)} className=\"space-y-5 p-5\">",
+      "      <FieldGroup>",
+      "        <Controller",
+      "          name=\"username\"",
+      "          control={form.control}",
+      "          render={({ field, fieldState }) => (",
+      "            <Field data-invalid={fieldState.invalid}>",
+      "              <FieldLabel htmlFor={field.name}>Username</FieldLabel>",
+      "              <Input",
+      "                {...field}",
+      "                id={field.name}",
+      "                aria-invalid={fieldState.invalid}",
+      "                placeholder=\"shadcn\"",
+      "                autoComplete=\"off\"",
+      "              />",
+      "              <FieldDescription>",
+      "                This is your public display name.",
+      "              </FieldDescription>",
+      "              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}",
+      "            </Field>",
+      "          )}",
+      "        />",
+      "      </FieldGroup>",
+      "      <Button type=\"submit\">Submit</Button>",
+      "    </form>",
+      "  )",
+      "}"
+    ],
+    "description": "https://ui.shadcn.com/docs/forms/react-hook-form"
+  },
+  "Form Page (Legacy)": {
+    "prefix": [
+      "shadcn-page-form-legacy",
+      "cnp-form-legacy"
+    ],
     "body": [
       "\"use client\"",
       "",
@@ -64,6 +136,6 @@
       "}",
       ""
     ],
-    "description": "https://ui.shadcn.com/docs/components"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   }
 }

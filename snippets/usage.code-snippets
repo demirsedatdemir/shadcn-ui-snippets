@@ -5,7 +5,7 @@
       "shadcn-x-accordion"
     ],
     "body": [
-      "<Accordion type=\"single\" collapsible>",
+      "<Accordion defaultValue={[\"item-1\"]}>",
       "  <AccordionItem value=\"item-1\">",
       "    <AccordionTrigger>Is it accessible?</AccordionTrigger>",
       "    <AccordionContent>",
@@ -14,7 +14,7 @@
       "  </AccordionItem>",
       "</Accordion>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/accordion"
+    "description": "https://ui.shadcn.com/docs/components/base/accordion"
   },
   "Alert Destructive": {
     "prefix": [
@@ -29,7 +29,7 @@
       "  </AlertDescription>",
       "</Alert>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/alert"
+    "description": "https://ui.shadcn.com/docs/components/base/alert"
   },
   "Alert Dialog": {
     "prefix": [
@@ -38,13 +38,15 @@
     ],
     "body": [
       "<AlertDialog>",
-      "  <AlertDialogTrigger>Open</AlertDialogTrigger>",
+      "  <AlertDialogTrigger render={<Button variant=\"outline\" />}>",
+      "    Show Dialog",
+      "  </AlertDialogTrigger>",
       "  <AlertDialogContent>",
       "    <AlertDialogHeader>",
       "      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>",
       "      <AlertDialogDescription>",
       "        This action cannot be undone. This will permanently delete your account",
-      "        and remove your data from our servers.",
+      "        from our servers.",
       "      </AlertDialogDescription>",
       "    </AlertDialogHeader>",
       "    <AlertDialogFooter>",
@@ -54,7 +56,7 @@
       "  </AlertDialogContent>",
       "</AlertDialog>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/alert-dialog"
+    "description": "https://ui.shadcn.com/docs/components/base/alert-dialog"
   },
   "Alert": {
     "prefix": [
@@ -63,13 +65,17 @@
     ],
     "body": [
       "<Alert>",
+      "  <InfoIcon />",
       "  <AlertTitle>Heads up!</AlertTitle>",
       "  <AlertDescription>",
-      "    You can add components to your app using the cli.",
+      "    You can add components and dependencies to your app using the cli.",
       "  </AlertDescription>",
+      "  <AlertAction>",
+      "    <Button variant=\"outline\">Enable</Button>",
+      "  </AlertAction>",
       "</Alert>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/alert"
+    "description": "https://ui.shadcn.com/docs/components/base/alert"
   },
   "Aspect Ratio": {
     "prefix": [
@@ -77,13 +83,11 @@
       "shadcn-x-aspect-ratio"
     ],
     "body": [
-      "<div className=\"w-[450px]\">",
-      "  <AspectRatio ratio={16 / 9}>",
-      "    <Image src=\"...\" alt=\"Image\" className=\"rounded-md object-cover\" />",
-      "  </AspectRatio>",
-      "</div>"
+      "<AspectRatio ratio={16 / 9}>",
+      "  <Image src=\"...\" alt=\"Image\" className=\"rounded-md object-cover\" />",
+      "</AspectRatio>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/aspect-ratio"
+    "description": "https://ui.shadcn.com/docs/components/base/aspect-ratio"
   },
   "Avatar": {
     "prefix": [
@@ -96,7 +100,7 @@
       "  <AvatarFallback>CN</AvatarFallback>",
       "</Avatar>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/avatar"
+    "description": "https://ui.shadcn.com/docs/components/base/avatar"
   },
   "Badge Destructive": {
     "prefix": [
@@ -106,7 +110,7 @@
     "body": [
       "<Badge variant=\"destructive\">Destructive</Badge>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/badge"
+    "description": "https://ui.shadcn.com/docs/components/base/badge"
   },
   "Badge Outline": {
     "prefix": [
@@ -116,7 +120,7 @@
     "body": [
       "<Badge variant=\"outline\">Outline</Badge>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/badge"
+    "description": "https://ui.shadcn.com/docs/components/base/badge"
   },
   "Badge Secondary": {
     "prefix": [
@@ -126,7 +130,7 @@
     "body": [
       "<Badge variant=\"secondary\">Secondary</Badge>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/badge"
+    "description": "https://ui.shadcn.com/docs/components/base/badge"
   },
   "Badge": {
     "prefix": [
@@ -134,9 +138,9 @@
       "shadcn-x-badge"
     ],
     "body": [
-      "<Badge>Badge</Badge>"
+      "<Badge variant=\"default | outline | secondary | destructive\">Badge</Badge>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/badge"
+    "description": "https://ui.shadcn.com/docs/components/base/badge"
   },
   "Breadcrumb Collapsed": {
     "prefix": [
@@ -147,9 +151,7 @@
       "<Breadcrumb>",
       "  <BreadcrumbList>",
       "    <BreadcrumbItem>",
-      "      <BreadcrumbLink asChild>",
-      "        <Link href=\"/\">Home</Link>",
-      "      </BreadcrumbLink>",
+      "      <BreadcrumbLink render={<a href=\"/\" />}>Home</BreadcrumbLink>",
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator />",
       "    <BreadcrumbItem>",
@@ -157,8 +159,8 @@
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator />",
       "    <BreadcrumbItem>",
-      "      <BreadcrumbLink asChild>",
-      "        <Link href=\"/docs/components\">Components</Link>",
+      "      <BreadcrumbLink render={<a href=\"/docs/components\" />}>",
+      "        Components",
       "      </BreadcrumbLink>",
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator />",
@@ -168,7 +170,7 @@
       "  </BreadcrumbList>",
       "</Breadcrumb>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/breadcrumb"
+    "description": "https://ui.shadcn.com/docs/components/base/breadcrumb"
   },
   "Breadcrumb Dropdown": {
     "prefix": [
@@ -179,7 +181,7 @@
       "<Breadcrumb>",
       "  <BreadcrumbList>",
       "    <BreadcrumbItem>",
-      "      <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>",
+      "      <BreadcrumbLink render={<a href=\"/\" />}>Home</BreadcrumbLink>",
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator>",
       "      <Slash />",
@@ -206,7 +208,7 @@
       "  </BreadcrumbList>",
       "</Breadcrumb>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/breadcrumb"
+    "description": "https://ui.shadcn.com/docs/components/base/breadcrumb"
   },
   "Breadcrumb": {
     "prefix": [
@@ -217,11 +219,13 @@
       "<Breadcrumb>",
       "  <BreadcrumbList>",
       "    <BreadcrumbItem>",
-      "      <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>",
+      "      <BreadcrumbLink render={<a href=\"/\" />}>Home</BreadcrumbLink>",
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator />",
       "    <BreadcrumbItem>",
-      "      <BreadcrumbLink href=\"/components\">Components</BreadcrumbLink>",
+      "      <BreadcrumbLink render={<a href=\"/components\" />}>",
+      "        Components",
+      "      </BreadcrumbLink>",
       "    </BreadcrumbItem>",
       "    <BreadcrumbSeparator />",
       "    <BreadcrumbItem>",
@@ -230,7 +234,7 @@
       "  </BreadcrumbList>",
       "</Breadcrumb>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/breadcrumb"
+    "description": "https://ui.shadcn.com/docs/components/base/breadcrumb"
   },
   "Button Destructive": {
     "prefix": [
@@ -240,7 +244,7 @@
     "body": [
       "<Button variant=\"destructive\">Destructive</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Button Ghost": {
     "prefix": [
@@ -250,7 +254,7 @@
     "body": [
       "<Button variant=\"ghost\">Ghost</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Button Link": {
     "prefix": [
@@ -260,7 +264,7 @@
     "body": [
       "<Button variant=\"link\">Link</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Button Outline": {
     "prefix": [
@@ -270,7 +274,7 @@
     "body": [
       "<Button variant=\"outline\">Outline</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Button Secondary": {
     "prefix": [
@@ -280,7 +284,7 @@
     "body": [
       "<Button variant=\"secondary\">Secondary</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Button": {
     "prefix": [
@@ -288,9 +292,9 @@
       "shadcn-x-button"
     ],
     "body": [
-      "<Button>Button</Button>"
+      "<Button variant=\"outline\">Button</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button"
+    "description": "https://ui.shadcn.com/docs/components/base/button"
   },
   "Calendar Formfield": {
     "prefix": [
@@ -343,7 +347,7 @@
       "  )}",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/calendar"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Calendar State": {
     "prefix": [
@@ -351,9 +355,9 @@
       "shadcn-s-calendar"
     ],
     "body": [
-      "const [date, setDate] = (React.useState < Date) | (undefined > new Date())"
+      "const [date, setDate] = React.useState<Date | undefined>(new Date())"
     ],
-    "description": "https://ui.shadcn.com/docs/components/calendar"
+    "description": "https://ui.shadcn.com/docs/components/base/calendar"
   },
   "Calendar": {
     "prefix": [
@@ -365,10 +369,10 @@
       "  mode=\"single\"",
       "  selected={date}",
       "  onSelect={setDate}",
-      "  className=\"rounded-md border\"",
+      "  className=\"rounded-lg border\"",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/calendar"
+    "description": "https://ui.shadcn.com/docs/components/base/calendar"
   },
   "Card": {
     "prefix": [
@@ -380,6 +384,7 @@
       "  <CardHeader>",
       "    <CardTitle>Card Title</CardTitle>",
       "    <CardDescription>Card Description</CardDescription>",
+      "    <CardAction>Card Action</CardAction>",
       "  </CardHeader>",
       "  <CardContent>",
       "    <p>Card Content</p>",
@@ -389,7 +394,7 @@
       "  </CardFooter>",
       "</Card>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/card"
+    "description": "https://ui.shadcn.com/docs/components/base/card"
   },
   "Carousel Vertical": {
     "prefix": [
@@ -407,7 +412,7 @@
       "  <CarouselNext />",
       "</Carousel>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/carousel"
+    "description": "https://ui.shadcn.com/docs/components/base/carousel"
   },
   "Carousel": {
     "prefix": [
@@ -425,7 +430,7 @@
       "  <CarouselNext />",
       "</Carousel>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/carousel"
+    "description": "https://ui.shadcn.com/docs/components/base/carousel"
   },
   "Checkbox Disabled": {
     "prefix": [
@@ -435,7 +440,7 @@
     "body": [
       "<Checkbox disabled />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/checkbox"
+    "description": "https://ui.shadcn.com/docs/components/base/checkbox"
   },
   "Checkbox": {
     "prefix": [
@@ -445,7 +450,7 @@
     "body": [
       "<Checkbox />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/checkbox"
+    "description": "https://ui.shadcn.com/docs/components/base/checkbox"
   },
   "Collapsible": {
     "prefix": [
@@ -461,7 +466,7 @@
       "  </CollapsibleContent>",
       "</Collapsible>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/collapsible"
+    "description": "https://ui.shadcn.com/docs/components/base/collapsible"
   },
   "Combobox Formfield": {
     "prefix": [
@@ -532,7 +537,7 @@
       "  )}",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/combobox"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Combobox State": {
     "prefix": [
@@ -540,10 +545,9 @@
       "shadcn-s-combobox"
     ],
     "body": [
-      "const [open, setOpen] = React.useState(false)",
-      "const [value, setValue] = React.useState(\"\")"
+      "const frameworks = [\"Next.js\", \"SvelteKit\", \"Nuxt.js\", \"Remix\", \"Astro\"]"
     ],
-    "description": "https://ui.shadcn.com/docs/components/combobox"
+    "description": "https://ui.shadcn.com/docs/components/base/combobox"
   },
   "Combobox": {
     "prefix": [
@@ -551,51 +555,21 @@
       "shadcn-x-combobox"
     ],
     "body": [
-      "<Popover open={open} onOpenChange={setOpen}>",
-      "  <PopoverTrigger asChild>",
-      "    <Button",
-      "      variant=\"outline\"",
-      "      role=\"combobox\"",
-      "      aria-expanded={open}",
-      "      className=\"w-[200px] justify-between\"",
-      "    >",
-      "      {value",
-      "        ? frameworks.find((framework) => framework.value === value)?.label",
-      "        : \"Select framework...\"}",
-      "      <ChevronsUpDown className=\"ml-2 h-4 w-4 shrink-0 opacity-50\" />",
-      "    </Button>",
-      "  </PopoverTrigger>",
-      "  <PopoverContent className=\"w-[200px] p-0\">",
-      "    <Command>",
-      "      <CommandInput placeholder=\"Search framework...\" />",
-      "      <CommandList>",
-      "        <CommandEmpty>No framework found.</CommandEmpty>",
-      "        <CommandGroup>",
-      "          {frameworks.map((framework) => (",
-      "            <CommandItem",
-      "              key={framework.value}",
-      "              value={framework.value}",
-      "              onSelect={(currentValue) => {",
-      "                setValue(currentValue === value ? \"\" : currentValue)",
-      "                setOpen(false)",
-      "              }}",
-      "            >",
-      "              <Check",
-      "                className={cn(",
-      "                  \"mr-2 h-4 w-4\",",
-      "                  value === framework.value ? \"opacity-100\" : \"opacity-0\"",
-      "                )}",
-      "              />",
-      "              {framework.label}",
-      "            </CommandItem>",
-      "          ))}",
-      "        </CommandGroup>",
-      "      </CommandList>",
-      "    </Command>",
-      "  </PopoverContent>",
-      "</Popover>"
+      "<Combobox items={frameworks}>",
+      "  <ComboboxInput placeholder=\"Select a framework\" />",
+      "  <ComboboxContent>",
+      "    <ComboboxEmpty>No items found.</ComboboxEmpty>",
+      "    <ComboboxList>",
+      "      {(item) => (",
+      "        <ComboboxItem key={item} value={item}>",
+      "          {item}",
+      "        </ComboboxItem>",
+      "      )}",
+      "    </ComboboxList>",
+      "  </ComboboxContent>",
+      "</Combobox>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/combobox"
+    "description": "https://ui.shadcn.com/docs/components/base/combobox"
   },
   "Command": {
     "prefix": [
@@ -603,7 +577,7 @@
       "shadcn-x-command"
     ],
     "body": [
-      "<Command>",
+      "<Command className=\"max-w-sm rounded-lg border\">",
       "  <CommandInput placeholder=\"Type a command or search...\" />",
       "  <CommandList>",
       "    <CommandEmpty>No results found.</CommandEmpty>",
@@ -621,7 +595,7 @@
       "  </CommandList>",
       "</Command>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/command"
+    "description": "https://ui.shadcn.com/docs/components/base/command"
   },
   "Context Menu": {
     "prefix": [
@@ -630,7 +604,7 @@
     ],
     "body": [
       "<ContextMenu>",
-      "  <ContextMenuTrigger>Right click</ContextMenuTrigger>",
+      "  <ContextMenuTrigger>Right click here</ContextMenuTrigger>",
       "  <ContextMenuContent>",
       "    <ContextMenuItem>Profile</ContextMenuItem>",
       "    <ContextMenuItem>Billing</ContextMenuItem>",
@@ -639,7 +613,7 @@
       "  </ContextMenuContent>",
       "</ContextMenu>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/context-menu"
+    "description": "https://ui.shadcn.com/docs/components/base/context-menu"
   },
   "Date Picker Formfield": {
     "prefix": [
@@ -692,7 +666,7 @@
       "  )}",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/date-picker"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Date Picker Range": {
     "prefix": [
@@ -700,45 +674,42 @@
       "shadcn-x-date-picker-range"
     ],
     "body": [
-      "<div className={cn(\"grid gap-2\", className)}>",
-      "  <Popover>",
-      "    <PopoverTrigger asChild>",
+      "<Popover>",
+      "  <PopoverTrigger",
+      "    render={",
       "      <Button",
       "        id=\"date\"",
-      "        variant={\"outline\"}",
-      "        className={cn(",
-      "          \"w-[300px] justify-start text-left font-normal\",",
-      "          !date && \"text-muted-foreground\"",
-      "        )}",
-      "      >",
-      "        <CalendarIcon className=\"mr-2 h-4 w-4\" />",
-      "        {date?.from ? (",
-      "          date.to ? (",
-      "            <>",
-      "              {format(date.from, \"LLL dd, y\")} - {format(date.to, \"LLL dd, y\")}",
-      "            </>",
-      "          ) : (",
-      "            format(date.from, \"LLL dd, y\")",
-      "          )",
-      "        ) : (",
-      "          <span>Pick a date</span>",
-      "        )}",
-      "      </Button>",
-      "    </PopoverTrigger>",
-      "    <PopoverContent className=\"w-auto p-0\" align=\"start\">",
-      "      <Calendar",
-      "        initialFocus",
-      "        mode=\"range\"",
-      "        defaultMonth={date?.from}",
-      "        selected={date}",
-      "        onSelect={setDate}",
-      "        numberOfMonths={2}",
+      "        variant=\"outline\"",
+      "        data-empty={!date}",
+      "        className=\"w-[300px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground\"",
       "      />",
-      "    </PopoverContent>",
-      "  </Popover>",
-      "</div>"
+      "    }",
+      "  >",
+      "    <CalendarIcon />",
+      "    {date?.from ? (",
+      "      date.to ? (",
+      "        <>",
+      "          {format(date.from, \"LLL dd, y\")} - {format(date.to, \"LLL dd, y\")}",
+      "        </>",
+      "      ) : (",
+      "        format(date.from, \"LLL dd, y\")",
+      "      )",
+      "    ) : (",
+      "      <span>Pick a date</span>",
+      "    )}",
+      "  </PopoverTrigger>",
+      "  <PopoverContent className=\"w-auto p-0\" align=\"start\">",
+      "    <Calendar",
+      "      mode=\"range\"",
+      "      defaultMonth={date?.from}",
+      "      selected={date}",
+      "      onSelect={setDate}",
+      "      numberOfMonths={2}",
+      "    />",
+      "  </PopoverContent>",
+      "</Popover>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/date-picker"
+    "description": "https://ui.shadcn.com/docs/components/base/date-picker"
   },
   "Date Picker State": {
     "prefix": [
@@ -748,7 +719,7 @@
     "body": [
       "const [date, setDate] = React.useState<Date>()"
     ],
-    "description": "https://ui.shadcn.com/docs/components/date-picker"
+    "description": "https://ui.shadcn.com/docs/components/base/date-picker"
   },
   "Date Picker Zod": {
     "prefix": [
@@ -777,7 +748,7 @@
       "  })",
       "}"
     ],
-    "description": "https://ui.shadcn.com/docs/components/date-picker"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Date Picker": {
     "prefix": [
@@ -786,24 +757,24 @@
     ],
     "body": [
       "<Popover>",
-      "  <PopoverTrigger asChild>",
-      "    <Button",
-      "      variant={\"outline\"}",
-      "      className={cn(",
-      "        \"w-[280px] justify-start text-left font-normal\",",
-      "        !date && \"text-muted-foreground\"",
-      "      )}",
-      "    >",
-      "      <CalendarIcon className=\"mr-2 h-4 w-4\" />",
-      "      {date ? format(date, \"PPP\") : <span>Pick a date</span>}",
-      "    </Button>",
+      "  <PopoverTrigger",
+      "    render={",
+      "      <Button",
+      "        variant=\"outline\"",
+      "        data-empty={!date}",
+      "        className=\"justify-start text-left font-normal data-[empty=true]:text-muted-foreground\"",
+      "      />",
+      "    }",
+      "  >",
+      "    <CalendarIcon />",
+      "    {date ? format(date, \"PPP\") : <span>Pick a date</span>}",
       "  </PopoverTrigger>",
       "  <PopoverContent className=\"w-auto p-0\">",
-      "    <Calendar mode=\"single\" selected={date} onSelect={setDate} initialFocus />",
+      "    <Calendar mode=\"single\" selected={date} onSelect={setDate} />",
       "  </PopoverContent>",
       "</Popover>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/date-picker"
+    "description": "https://ui.shadcn.com/docs/components/base/date-picker"
   },
   "Dialog": {
     "prefix": [
@@ -824,7 +795,7 @@
       "  </DialogContent>",
       "</Dialog>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/dialog"
+    "description": "https://ui.shadcn.com/docs/components/base/dialog"
   },
   "Drawer": {
     "prefix": [
@@ -833,22 +804,21 @@
     ],
     "body": [
       "<Drawer>",
-      "  <DrawerTrigger>Open</DrawerTrigger>",
+      "  <DrawerTrigger render={<Button variant=\"outline\" />}>Open</DrawerTrigger>",
       "  <DrawerContent>",
       "    <DrawerHeader>",
       "      <DrawerTitle>Are you absolutely sure?</DrawerTitle>",
       "      <DrawerDescription>This action cannot be undone.</DrawerDescription>",
       "    </DrawerHeader>",
+      "    <div className=\"p-4\">{/* Content here */}</div>",
       "    <DrawerFooter>",
       "      <Button>Submit</Button>",
-      "      <DrawerClose>",
-      "        <Button variant=\"outline\">Cancel</Button>",
-      "      </DrawerClose>",
+      "      <DrawerClose render={<Button variant=\"outline\" />}>Cancel</DrawerClose>",
       "    </DrawerFooter>",
       "  </DrawerContent>",
       "</Drawer>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/drawer"
+    "description": "https://ui.shadcn.com/docs/components/base/drawer"
   },
   "Dropdown Menu": {
     "prefix": [
@@ -857,18 +827,24 @@
     ],
     "body": [
       "<DropdownMenu>",
-      "  <DropdownMenuTrigger>Open</DropdownMenuTrigger>",
+      "  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>",
+      "    Open",
+      "  </DropdownMenuTrigger>",
       "  <DropdownMenuContent>",
-      "    <DropdownMenuLabel>My Account</DropdownMenuLabel>",
+      "    <DropdownMenuGroup>",
+      "      <DropdownMenuLabel>My Account</DropdownMenuLabel>",
+      "      <DropdownMenuItem>Profile</DropdownMenuItem>",
+      "      <DropdownMenuItem>Billing</DropdownMenuItem>",
+      "    </DropdownMenuGroup>",
       "    <DropdownMenuSeparator />",
-      "    <DropdownMenuItem>Profile</DropdownMenuItem>",
-      "    <DropdownMenuItem>Billing</DropdownMenuItem>",
-      "    <DropdownMenuItem>Team</DropdownMenuItem>",
-      "    <DropdownMenuItem>Subscription</DropdownMenuItem>",
+      "    <DropdownMenuGroup>",
+      "      <DropdownMenuItem>Team</DropdownMenuItem>",
+      "      <DropdownMenuItem>Subscription</DropdownMenuItem>",
+      "    </DropdownMenuGroup>",
       "  </DropdownMenuContent>",
       "</DropdownMenu>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/dropdown-menu"
+    "description": "https://ui.shadcn.com/docs/components/base/dropdown-menu"
   },
   "Form Formfield": {
     "prefix": [
@@ -891,7 +867,7 @@
       "  )}",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/form"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Hover Card": {
     "prefix": [
@@ -906,7 +882,7 @@
       "  </HoverCardContent>",
       "</HoverCard>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/hover-card"
+    "description": "https://ui.shadcn.com/docs/components/base/hover-card"
   },
   "Input Disabled": {
     "prefix": [
@@ -916,7 +892,7 @@
     "body": [
       "<Input disabled />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input"
+    "description": "https://ui.shadcn.com/docs/components/base/input"
   },
   "Input File": {
     "prefix": [
@@ -926,7 +902,7 @@
     "body": [
       "<Input type=\"file\" />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input"
+    "description": "https://ui.shadcn.com/docs/components/base/input"
   },
   "Input Otp Formfield": {
     "prefix": [
@@ -960,7 +936,7 @@
       "  )}",
       "/>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input-otp"
+    "description": "Legacy <Form /> API (Radix). New projects: https://ui.shadcn.com/docs/forms/react-hook-form"
   },
   "Input Otp Separated": {
     "prefix": [
@@ -982,7 +958,7 @@
       "  </InputOTPGroup>",
       "</InputOTP>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input-otp"
+    "description": "https://ui.shadcn.com/docs/components/base/input-otp"
   },
   "Input Otp": {
     "prefix": [
@@ -990,18 +966,21 @@
       "shadcn-x-input-otp"
     ],
     "body": [
-      "<InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>",
+      "<InputOTP maxLength={6}>",
       "  <InputOTPGroup>",
       "    <InputOTPSlot index={0} />",
       "    <InputOTPSlot index={1} />",
       "    <InputOTPSlot index={2} />",
+      "  </InputOTPGroup>",
+      "  <InputOTPSeparator />",
+      "  <InputOTPGroup>",
       "    <InputOTPSlot index={3} />",
       "    <InputOTPSlot index={4} />",
       "    <InputOTPSlot index={5} />",
       "  </InputOTPGroup>",
       "</InputOTP>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input-otp"
+    "description": "https://ui.shadcn.com/docs/components/base/input-otp"
   },
   "Input": {
     "prefix": [
@@ -1011,7 +990,7 @@
     "body": [
       "<Input />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input"
+    "description": "https://ui.shadcn.com/docs/components/base/input"
   },
   "Label": {
     "prefix": [
@@ -1021,7 +1000,7 @@
     "body": [
       "<Label htmlFor=\"email\">Your email address</Label>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/label"
+    "description": "https://ui.shadcn.com/docs/components/base/label"
   },
   "Menubar": {
     "prefix": [
@@ -1033,19 +1012,22 @@
       "  <MenubarMenu>",
       "    <MenubarTrigger>File</MenubarTrigger>",
       "    <MenubarContent>",
-      "      <MenubarItem>",
-      "        New Tab <MenubarShortcut>⌘T</MenubarShortcut>",
-      "      </MenubarItem>",
-      "      <MenubarItem>New Window</MenubarItem>",
+      "      <MenubarGroup>",
+      "        <MenubarItem>",
+      "          New Tab <MenubarShortcut>⌘T</MenubarShortcut>",
+      "        </MenubarItem>",
+      "        <MenubarItem>New Window</MenubarItem>",
+      "      </MenubarGroup>",
       "      <MenubarSeparator />",
-      "      <MenubarItem>Share</MenubarItem>",
-      "      <MenubarSeparator />",
-      "      <MenubarItem>Print</MenubarItem>",
+      "      <MenubarGroup>",
+      "        <MenubarItem>Share</MenubarItem>",
+      "        <MenubarItem>Print</MenubarItem>",
+      "      </MenubarGroup>",
       "    </MenubarContent>",
       "  </MenubarMenu>",
       "</Menubar>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/menubar"
+    "description": "https://ui.shadcn.com/docs/components/base/menubar"
   },
   "Navigation Menu": {
     "prefix": [
@@ -1064,7 +1046,7 @@
       "  </NavigationMenuList>",
       "</NavigationMenu>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/navigation-menu"
+    "description": "https://ui.shadcn.com/docs/components/base/navigation-menu"
   },
   "Pagination": {
     "prefix": [
@@ -1081,6 +1063,14 @@
       "      <PaginationLink href=\"#\">1</PaginationLink>",
       "    </PaginationItem>",
       "    <PaginationItem>",
+      "      <PaginationLink href=\"#\" isActive>",
+      "        2",
+      "      </PaginationLink>",
+      "    </PaginationItem>",
+      "    <PaginationItem>",
+      "      <PaginationLink href=\"#\">3</PaginationLink>",
+      "    </PaginationItem>",
+      "    <PaginationItem>",
       "      <PaginationEllipsis />",
       "    </PaginationItem>",
       "    <PaginationItem>",
@@ -1089,7 +1079,7 @@
       "  </PaginationContent>",
       "</Pagination>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/pagination"
+    "description": "https://ui.shadcn.com/docs/components/base/pagination"
   },
   "Popover": {
     "prefix": [
@@ -1098,11 +1088,18 @@
     ],
     "body": [
       "<Popover>",
-      "  <PopoverTrigger>Open</PopoverTrigger>",
-      "  <PopoverContent>Place content for the popover here.</PopoverContent>",
+      "  <PopoverTrigger render={<Button variant=\"outline\" />}>",
+      "    Open Popover",
+      "  </PopoverTrigger>",
+      "  <PopoverContent>",
+      "    <PopoverHeader>",
+      "      <PopoverTitle>Title</PopoverTitle>",
+      "      <PopoverDescription>Description text here.</PopoverDescription>",
+      "    </PopoverHeader>",
+      "  </PopoverContent>",
       "</Popover>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/popover"
+    "description": "https://ui.shadcn.com/docs/components/base/popover"
   },
   "Progress": {
     "prefix": [
@@ -1112,7 +1109,7 @@
     "body": [
       "<Progress value={33} />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/progress"
+    "description": "https://ui.shadcn.com/docs/components/base/progress"
   },
   "Radio Group": {
     "prefix": [
@@ -1121,15 +1118,17 @@
     ],
     "body": [
       "<RadioGroup defaultValue=\"option-one\">",
-      "  <div className=\"flex items-center space-x-2\">",
+      "  <div className=\"flex items-center gap-3\">",
       "    <RadioGroupItem value=\"option-one\" id=\"option-one\" />",
+      "    <Label htmlFor=\"option-one\">Option One</Label>",
       "  </div>",
-      "  <div className=\"flex items-center space-x-2\">",
+      "  <div className=\"flex items-center gap-3\">",
       "    <RadioGroupItem value=\"option-two\" id=\"option-two\" />",
+      "    <Label htmlFor=\"option-two\">Option Two</Label>",
       "  </div>",
       "</RadioGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/radio-group"
+    "description": "https://ui.shadcn.com/docs/components/base/radio-group"
   },
   "Resizable Handle": {
     "prefix": [
@@ -1137,13 +1136,13 @@
       "shadcn-x-resizable-handle"
     ],
     "body": [
-      "<ResizablePanelGroup direction=\"horizontal\">",
+      "<ResizablePanelGroup orientation=\"horizontal\">",
       "  <ResizablePanel>One</ResizablePanel>",
       "  <ResizableHandle withHandle />",
       "  <ResizablePanel>Two</ResizablePanel>",
       "</ResizablePanelGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/resizable"
+    "description": "https://ui.shadcn.com/docs/components/base/resizable"
   },
   "Resizable Vertical Handle": {
     "prefix": [
@@ -1151,13 +1150,13 @@
       "shadcn-x-resizable-vertical-handle"
     ],
     "body": [
-      "<ResizablePanelGroup direction=\"vertical\">",
+      "<ResizablePanelGroup orientation=\"vertical\">",
       "  <ResizablePanel>One</ResizablePanel>",
       "  <ResizableHandle withHandle />",
       "  <ResizablePanel>Two</ResizablePanel>",
       "</ResizablePanelGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/resizable"
+    "description": "https://ui.shadcn.com/docs/components/base/resizable"
   },
   "Resizable Vertical": {
     "prefix": [
@@ -1165,13 +1164,13 @@
       "shadcn-x-resizable-vertical"
     ],
     "body": [
-      "<ResizablePanelGroup direction=\"vertical\">",
+      "<ResizablePanelGroup orientation=\"vertical\">",
       "  <ResizablePanel>One</ResizablePanel>",
       "  <ResizableHandle />",
       "  <ResizablePanel>Two</ResizablePanel>",
       "</ResizablePanelGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/resizable"
+    "description": "https://ui.shadcn.com/docs/components/base/resizable"
   },
   "Resizable": {
     "prefix": [
@@ -1179,13 +1178,13 @@
       "shadcn-x-resizable"
     ],
     "body": [
-      "<ResizablePanelGroup direction=\"horizontal\">",
+      "<ResizablePanelGroup orientation=\"horizontal\">",
       "  <ResizablePanel>One</ResizablePanel>",
       "  <ResizableHandle />",
       "  <ResizablePanel>Two</ResizablePanel>",
       "</ResizablePanelGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/resizable"
+    "description": "https://ui.shadcn.com/docs/components/base/resizable"
   },
   "Scroll Area": {
     "prefix": [
@@ -1194,15 +1193,10 @@
     ],
     "body": [
       "<ScrollArea className=\"h-[200px] w-[350px] rounded-md border p-4\">",
-      "  Jokester began sneaking into the castle in the middle of the night and leaving",
-      "  jokes all over the place: under the king's pillow, in his soup, even in the",
-      "  royal toilet. The king was furious, but he couldn't seem to stop Jokester. And",
-      "  then, one day, the people of the kingdom discovered that the jokes left by",
-      "  Jokester were so funny that they couldn't help but laugh. And once they",
-      "  started laughing, they couldn't stop.",
+      "  Your scrollable content here.",
       "</ScrollArea>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/scroll-area"
+    "description": "https://ui.shadcn.com/docs/components/base/scroll-area"
   },
   "Select": {
     "prefix": [
@@ -1210,28 +1204,32 @@
       "shadcn-x-select"
     ],
     "body": [
-      "<Select>",
+      "<Select items={items}>",
       "  <SelectTrigger className=\"w-[180px]\">",
       "    <SelectValue placeholder=\"Theme\" />",
       "  </SelectTrigger>",
       "  <SelectContent>",
-      "    <SelectItem value=\"light\">Light</SelectItem>",
-      "    <SelectItem value=\"dark\">Dark</SelectItem>",
-      "    <SelectItem value=\"system\">System</SelectItem>",
+      "    <SelectGroup>",
+      "      {items.map((item) => (",
+      "        <SelectItem key={item.value} value={item.value}>",
+      "          {item.label}",
+      "        </SelectItem>",
+      "      ))}",
+      "    </SelectGroup>",
       "  </SelectContent>",
       "</Select>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/select"
+    "description": "https://ui.shadcn.com/docs/components/base/select"
   },
-  "Seperator": {
+  "Separator": {
     "prefix": [
-      "cnx-seperator",
-      "shadcn-x-seperator"
+      "cnx-separator",
+      "shadcn-x-separator"
     ],
     "body": [
       "<Separator />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/seperator"
+    "description": "https://ui.shadcn.com/docs/components/base/separator"
   },
   "Sheet": {
     "prefix": [
@@ -1244,15 +1242,12 @@
       "  <SheetContent>",
       "    <SheetHeader>",
       "      <SheetTitle>Are you absolutely sure?</SheetTitle>",
-      "      <SheetDescription>",
-      "        This action cannot be undone. This will permanently delete your account",
-      "        and remove your data from our servers.",
-      "      </SheetDescription>",
+      "      <SheetDescription>This action cannot be undone.</SheetDescription>",
       "    </SheetHeader>",
       "  </SheetContent>",
       "</Sheet>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/sheet"
+    "description": "https://ui.shadcn.com/docs/components/base/sheet"
   },
   "Skeleton": {
     "prefix": [
@@ -1260,9 +1255,9 @@
       "shadcn-x-skeleton"
     ],
     "body": [
-      "<Skeleton className=\"w-[100px] h-[20px] rounded-full\" />"
+      "<Skeleton className=\"h-[20px] w-[100px] rounded-full\" />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/skeleton"
+    "description": "https://ui.shadcn.com/docs/components/base/skeleton"
   },
   "Slider": {
     "prefix": [
@@ -1272,7 +1267,7 @@
     "body": [
       "<Slider defaultValue={[33]} max={100} step={1} />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/slider"
+    "description": "https://ui.shadcn.com/docs/components/base/slider"
   },
   "Sonner Toast": {
     "prefix": [
@@ -1282,7 +1277,7 @@
     "body": [
       "toast(\"Event has been created.\")"
     ],
-    "description": "https://ui.shadcn.com/docs/components/sonner-toast"
+    "description": "https://ui.shadcn.com/docs/components/radix/sonner"
   },
   "Sonner Toaster": {
     "prefix": [
@@ -1292,7 +1287,7 @@
     "body": [
       "<Toaster />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/sonner-toaster"
+    "description": "https://ui.shadcn.com/docs/components/radix/sonner"
   },
   "Switch": {
     "prefix": [
@@ -1302,7 +1297,7 @@
     "body": [
       "<Switch />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/switch"
+    "description": "https://ui.shadcn.com/docs/components/base/switch"
   },
   "Table": {
     "prefix": [
@@ -1325,12 +1320,12 @@
       "      <TableCell className=\"font-medium\">INV001</TableCell>",
       "      <TableCell>Paid</TableCell>",
       "      <TableCell>Credit Card</TableCell>",
-      "      <TableCell className=\"text-right\">$250.00</TableCell>",
+      "      <TableCell className=\"text-right\">\\$250.00</TableCell>",
       "    </TableRow>",
       "  </TableBody>",
       "</Table>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/table"
+    "description": "https://ui.shadcn.com/docs/components/base/table"
   },
   "Tabs": {
     "prefix": [
@@ -1347,7 +1342,7 @@
       "  <TabsContent value=\"password\">Change your password here.</TabsContent>",
       "</Tabs>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/tabs"
+    "description": "https://ui.shadcn.com/docs/components/base/tabs"
   },
   "Textarea Disabled": {
     "prefix": [
@@ -1357,7 +1352,7 @@
     "body": [
       "<Textarea disabled />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/textarea"
+    "description": "https://ui.shadcn.com/docs/components/base/textarea"
   },
   "Textarea": {
     "prefix": [
@@ -1367,7 +1362,7 @@
     "body": [
       "<Textarea />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/textarea"
+    "description": "https://ui.shadcn.com/docs/components/base/textarea"
   },
   "Toast": {
     "prefix": [
@@ -1375,9 +1370,12 @@
       "shadcn-x-toast"
     ],
     "body": [
-      "<Toaster />"
+      "toast.add({",
+      "  title: \"Event created\",",
+      "  description: \"Sunday, December 3 at 9:00 AM\",",
+      "})"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toast"
+    "description": "https://ui.shadcn.com/docs/components/base/toast"
   },
   "Toggle Disabled": {
     "prefix": [
@@ -1387,7 +1385,7 @@
     "body": [
       "<Toggle disabled>Toggle</Toggle>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle"
   },
   "Toggle Group Disabled": {
     "prefix": [
@@ -1401,7 +1399,7 @@
       "  <ToggleGroupItem value=\"c\">C</ToggleGroupItem>",
       "</ToggleGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle-group"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle-group"
   },
   "Toggle Group Multiple": {
     "prefix": [
@@ -1415,7 +1413,7 @@
       "  <ToggleGroupItem value=\"c\">C</ToggleGroupItem>",
       "</ToggleGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle-group"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle-group"
   },
   "Toggle Group Outline": {
     "prefix": [
@@ -1429,7 +1427,7 @@
       "  <ToggleGroupItem value=\"c\">C</ToggleGroupItem>",
       "</ToggleGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle-group"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle-group"
   },
   "Toggle Group": {
     "prefix": [
@@ -1443,7 +1441,7 @@
       "  <ToggleGroupItem value=\"c\">C</ToggleGroupItem>",
       "</ToggleGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle-group"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle-group"
   },
   "Toggle Outline": {
     "prefix": [
@@ -1453,7 +1451,7 @@
     "body": [
       "<Toggle variant=\"outline\">Toggle</Toggle>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle"
   },
   "Toggle": {
     "prefix": [
@@ -1463,7 +1461,7 @@
     "body": [
       "<Toggle>Toggle</Toggle>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/toggle"
+    "description": "https://ui.shadcn.com/docs/components/base/toggle"
   },
   "Tooltip": {
     "prefix": [
@@ -1471,16 +1469,14 @@
       "shadcn-x-tooltip"
     ],
     "body": [
-      "<TooltipProvider>",
-      "  <Tooltip>",
-      "    <TooltipTrigger>Hover</TooltipTrigger>",
-      "    <TooltipContent>",
-      "      <p>Add to library</p>",
-      "    </TooltipContent>",
-      "  </Tooltip>",
-      "</TooltipProvider>"
+      "<Tooltip>",
+      "  <TooltipTrigger>Hover</TooltipTrigger>",
+      "  <TooltipContent>",
+      "    <p>Add to library</p>",
+      "  </TooltipContent>",
+      "</Tooltip>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/tooltip"
+    "description": "https://ui.shadcn.com/docs/components/base/tooltip"
   },
   "Spinner": {
     "prefix": [
@@ -1490,7 +1486,7 @@
     "body": [
       "<Spinner />"
     ],
-    "description": "https://ui.shadcn.com/docs/components/spinner"
+    "description": "https://ui.shadcn.com/docs/components/base/spinner"
   },
   "Spinner With Button": {
     "prefix": [
@@ -1503,7 +1499,7 @@
       "  Loading...",
       "</Button>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/spinner"
+    "description": "https://ui.shadcn.com/docs/components/base/spinner"
   },
   "Kbd": {
     "prefix": [
@@ -1513,7 +1509,7 @@
     "body": [
       "<Kbd>Ctrl</Kbd>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/kbd"
+    "description": "https://ui.shadcn.com/docs/components/base/kbd"
   },
   "Kbd Group": {
     "prefix": [
@@ -1526,7 +1522,7 @@
       "  <Kbd>B</Kbd>",
       "</KbdGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/kbd"
+    "description": "https://ui.shadcn.com/docs/components/base/kbd"
   },
   "Button Group": {
     "prefix": [
@@ -1537,10 +1533,9 @@
       "<ButtonGroup>",
       "  <Button>Button 1</Button>",
       "  <Button>Button 2</Button>",
-      "  <Button>Button 3</Button>",
       "</ButtonGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button-group"
+    "description": "https://ui.shadcn.com/docs/components/base/button-group"
   },
   "Button Group Vertical": {
     "prefix": [
@@ -1554,7 +1549,7 @@
       "  <Button variant=\"outline\" size=\"icon\">3</Button>",
       "</ButtonGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/button-group"
+    "description": "https://ui.shadcn.com/docs/components/base/button-group"
   },
   "Input Group": {
     "prefix": [
@@ -1563,11 +1558,13 @@
     ],
     "body": [
       "<InputGroup>",
-      "  <InputGroupAddon>$</InputGroupAddon>",
-      "  <InputGroupInput placeholder=\"0.00\" />",
+      "  <InputGroupInput placeholder=\"Search...\" />",
+      "  <InputGroupAddon>",
+      "    <SearchIcon />",
+      "  </InputGroupAddon>",
       "</InputGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input-group"
+    "description": "https://ui.shadcn.com/docs/components/base/input-group"
   },
   "Input Group Button": {
     "prefix": [
@@ -1577,12 +1574,12 @@
     "body": [
       "<InputGroup>",
       "  <InputGroupInput placeholder=\"Search...\" />",
-      "  <InputGroupButton>",
-      "    <Button>Search</Button>",
-      "  </InputGroupButton>",
+      "  <InputGroupAddon align=\"inline-end\">",
+      "    <InputGroupButton>Search</InputGroupButton>",
+      "  </InputGroupAddon>",
       "</InputGroup>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/input-group"
+    "description": "https://ui.shadcn.com/docs/components/base/input-group"
   },
   "Field": {
     "prefix": [
@@ -1590,15 +1587,28 @@
       "shadcn-x-field"
     ],
     "body": [
-      "<Field>",
-      "  <FieldLabel>Label</FieldLabel>",
-      "  <FieldContent>",
-      "    <Input />",
-      "  </FieldContent>",
-      "  <FieldDescription>Description text here.</FieldDescription>",
-      "</Field>"
+      "<FieldSet>",
+      "  <FieldLegend>Profile</FieldLegend>",
+      "  <FieldDescription>This appears on invoices and emails.</FieldDescription>",
+      "  <FieldGroup>",
+      "    <Field>",
+      "      <FieldLabel htmlFor=\"name\">Full name</FieldLabel>",
+      "      <Input id=\"name\" autoComplete=\"off\" placeholder=\"Evil Rabbit\" />",
+      "      <FieldDescription>This appears on invoices and emails.</FieldDescription>",
+      "    </Field>",
+      "    <Field>",
+      "      <FieldLabel htmlFor=\"username\">Username</FieldLabel>",
+      "      <Input id=\"username\" autoComplete=\"off\" aria-invalid />",
+      "      <FieldError>Choose another username.</FieldError>",
+      "    </Field>",
+      "    <Field orientation=\"horizontal\">",
+      "      <Switch id=\"newsletter\" />",
+      "      <FieldLabel htmlFor=\"newsletter\">Subscribe to the newsletter</FieldLabel>",
+      "    </Field>",
+      "  </FieldGroup>",
+      "</FieldSet>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/field"
+    "description": "https://ui.shadcn.com/docs/components/base/field"
   },
   "Item": {
     "prefix": [
@@ -1607,16 +1617,19 @@
     ],
     "body": [
       "<Item>",
+      "  <ItemMedia variant=\"icon\">",
+      "    <Icon />",
+      "  </ItemMedia>",
       "  <ItemContent>",
-      "    <ItemTitle>Item Title</ItemTitle>",
-      "    <ItemDescription>Item description goes here.</ItemDescription>",
+      "    <ItemTitle>Title</ItemTitle>",
+      "    <ItemDescription>Description</ItemDescription>",
       "  </ItemContent>",
       "  <ItemActions>",
-      "    <Button variant=\"outline\" size=\"sm\">Action</Button>",
+      "    <Button>Action</Button>",
       "  </ItemActions>",
       "</Item>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/item"
+    "description": "https://ui.shadcn.com/docs/components/base/item"
   },
   "Item Outline": {
     "prefix": [
@@ -1631,7 +1644,7 @@
       "  </ItemContent>",
       "</Item>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/item"
+    "description": "https://ui.shadcn.com/docs/components/base/item"
   },
   "Empty": {
     "prefix": [
@@ -1640,17 +1653,19 @@
     ],
     "body": [
       "<Empty>",
+      "  <EmptyHeader>",
+      "    <EmptyMedia variant=\"icon\">",
+      "      <Icon />",
+      "    </EmptyMedia>",
+      "    <EmptyTitle>No data</EmptyTitle>",
+      "    <EmptyDescription>No data found</EmptyDescription>",
+      "  </EmptyHeader>",
       "  <EmptyContent>",
-      "    <EmptyHeader>",
-      "      <EmptyTitle>No results found</EmptyTitle>",
-      "      <EmptyDescription>",
-      "        Try adjusting your search or filter to find what you're looking for.",
-      "      </EmptyDescription>",
-      "    </EmptyHeader>",
+      "    <Button>Add data</Button>",
       "  </EmptyContent>",
       "</Empty>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/empty"
+    "description": "https://ui.shadcn.com/docs/components/base/empty"
   },
   "Empty With Media": {
     "prefix": [
@@ -1659,17 +1674,593 @@
     ],
     "body": [
       "<Empty>",
-      "  <EmptyContent>",
+      "  <EmptyHeader>",
       "    <EmptyMedia>",
-      "      <EmptyIcon />",
+      "      <Avatar>",
+      "        <AvatarImage src=\"https://github.com/shadcn.png\" />",
+      "        <AvatarFallback>CN</AvatarFallback>",
+      "      </Avatar>",
       "    </EmptyMedia>",
-      "    <EmptyHeader>",
-      "      <EmptyTitle>No data available</EmptyTitle>",
-      "      <EmptyDescription>Get started by creating a new item.</EmptyDescription>",
-      "    </EmptyHeader>",
-      "  </EmptyContent>",
+      "    <EmptyTitle>No data available</EmptyTitle>",
+      "    <EmptyDescription>Get started by creating a new item.</EmptyDescription>",
+      "  </EmptyHeader>",
       "</Empty>"
     ],
-    "description": "https://ui.shadcn.com/docs/components/empty"
+    "description": "https://ui.shadcn.com/docs/components/base/empty"
+  },
+  "Accordion (Radix)": {
+    "prefix": [
+      "cnxr-accordion",
+      "shadcn-xr-accordion"
+    ],
+    "body": [
+      "<Accordion type=\"single\" collapsible defaultValue=\"item-1\">",
+      "  <AccordionItem value=\"item-1\">",
+      "    <AccordionTrigger>Is it accessible?</AccordionTrigger>",
+      "    <AccordionContent>",
+      "      Yes. It adheres to the WAI-ARIA design pattern.",
+      "    </AccordionContent>",
+      "  </AccordionItem>",
+      "</Accordion>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/accordion"
+  },
+  "Alert Dialog (Radix)": {
+    "prefix": [
+      "cnxr-alert-dialog",
+      "shadcn-xr-alert-dialog"
+    ],
+    "body": [
+      "<AlertDialog>",
+      "  <AlertDialogTrigger asChild>",
+      "    <Button variant=\"outline\">Show Dialog</Button>",
+      "  </AlertDialogTrigger>",
+      "  <AlertDialogContent>",
+      "    <AlertDialogHeader>",
+      "      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>",
+      "      <AlertDialogDescription>",
+      "        This action cannot be undone. This will permanently delete your account",
+      "        from our servers.",
+      "      </AlertDialogDescription>",
+      "    </AlertDialogHeader>",
+      "    <AlertDialogFooter>",
+      "      <AlertDialogCancel>Cancel</AlertDialogCancel>",
+      "      <AlertDialogAction>Continue</AlertDialogAction>",
+      "    </AlertDialogFooter>",
+      "  </AlertDialogContent>",
+      "</AlertDialog>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/alert-dialog"
+  },
+  "Attachment": {
+    "prefix": [
+      "cnx-attachment",
+      "shadcn-x-attachment"
+    ],
+    "body": [
+      "<Attachment>",
+      "  <AttachmentMedia>",
+      "    <FileTextIcon />",
+      "  </AttachmentMedia>",
+      "  <AttachmentContent>",
+      "    <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>",
+      "    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>",
+      "  </AttachmentContent>",
+      "  <AttachmentActions>",
+      "    <AttachmentAction aria-label=\"Remove sales-dashboard.pdf\">",
+      "      <XIcon />",
+      "    </AttachmentAction>",
+      "  </AttachmentActions>",
+      "</Attachment>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/attachment"
+  },
+  "Breadcrumb (Radix)": {
+    "prefix": [
+      "cnxr-breadcrumb",
+      "shadcn-xr-breadcrumb"
+    ],
+    "body": [
+      "<Breadcrumb>",
+      "  <BreadcrumbList>",
+      "    <BreadcrumbItem>",
+      "      <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>",
+      "    </BreadcrumbItem>",
+      "    <BreadcrumbSeparator />",
+      "    <BreadcrumbItem>",
+      "      <BreadcrumbLink href=\"/components\">Components</BreadcrumbLink>",
+      "    </BreadcrumbItem>",
+      "    <BreadcrumbSeparator />",
+      "    <BreadcrumbItem>",
+      "      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>",
+      "    </BreadcrumbItem>",
+      "  </BreadcrumbList>",
+      "</Breadcrumb>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/breadcrumb"
+  },
+  "Bubble": {
+    "prefix": [
+      "cnx-bubble",
+      "shadcn-x-bubble"
+    ],
+    "body": [
+      "<Bubble>",
+      "  <BubbleContent>",
+      "    I checked the registry output and removed the stale route.",
+      "  </BubbleContent>",
+      "  <BubbleReactions>",
+      "    <span>👍</span>",
+      "  </BubbleReactions>",
+      "</Bubble>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/bubble"
+  },
+  "Code Block": {
+    "prefix": [
+      "cnx-code-block",
+      "shadcn-x-code-block"
+    ],
+    "body": [
+      "<CodeBlock>",
+      "  <CodeBlockHeader>",
+      "    <CodeBlockTitle>Terminal</CodeBlockTitle>",
+      "    <CodeBlockActions>",
+      "      <CodeBlockCopyButton value={output} />",
+      "    </CodeBlockActions>",
+      "  </CodeBlockHeader>",
+      "  <CodeBlockContent>{output}</CodeBlockContent>",
+      "</CodeBlock>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/code-block"
+  },
+  "Drawer (Radix)": {
+    "prefix": [
+      "cnxr-drawer",
+      "shadcn-xr-drawer"
+    ],
+    "body": [
+      "<Drawer>",
+      "  <DrawerTrigger>Open</DrawerTrigger>",
+      "  <DrawerContent>",
+      "    <DrawerHeader>",
+      "      <DrawerTitle>Are you absolutely sure?</DrawerTitle>",
+      "      <DrawerDescription>This action cannot be undone.</DrawerDescription>",
+      "    </DrawerHeader>",
+      "    <DrawerFooter>",
+      "      <Button>Submit</Button>",
+      "      <DrawerClose>",
+      "        <Button variant=\"outline\">Cancel</Button>",
+      "      </DrawerClose>",
+      "    </DrawerFooter>",
+      "  </DrawerContent>",
+      "</Drawer>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/drawer"
+  },
+  "Dropdown Menu (Radix)": {
+    "prefix": [
+      "cnxr-dropdown-menu",
+      "shadcn-xr-dropdown-menu"
+    ],
+    "body": [
+      "<DropdownMenu>",
+      "  <DropdownMenuTrigger asChild>",
+      "    <Button variant=\"outline\">Open</Button>",
+      "  </DropdownMenuTrigger>",
+      "  <DropdownMenuContent>",
+      "    <DropdownMenuGroup>",
+      "      <DropdownMenuLabel>My Account</DropdownMenuLabel>",
+      "      <DropdownMenuItem>Profile</DropdownMenuItem>",
+      "      <DropdownMenuItem>Billing</DropdownMenuItem>",
+      "    </DropdownMenuGroup>",
+      "    <DropdownMenuSeparator />",
+      "    <DropdownMenuGroup>",
+      "      <DropdownMenuItem>Team</DropdownMenuItem>",
+      "      <DropdownMenuItem>Subscription</DropdownMenuItem>",
+      "    </DropdownMenuGroup>",
+      "  </DropdownMenuContent>",
+      "</DropdownMenu>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/dropdown-menu"
+  },
+  "Marker": {
+    "prefix": [
+      "cnx-marker",
+      "shadcn-x-marker"
+    ],
+    "body": [
+      "<Marker>",
+      "  <MarkerIcon>",
+      "    <CheckIcon />",
+      "  </MarkerIcon>",
+      "  <MarkerContent>Explored 4 files</MarkerContent>",
+      "</Marker>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/marker"
+  },
+  "Message": {
+    "prefix": [
+      "cnx-message",
+      "shadcn-x-message"
+    ],
+    "body": [
+      "<Message>",
+      "  <MessageAvatar>",
+      "    <Avatar>",
+      "      <AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" />",
+      "      <AvatarFallback>CN</AvatarFallback>",
+      "    </Avatar>",
+      "  </MessageAvatar>",
+      "  <MessageContent>",
+      "    <Bubble>",
+      "      <BubbleContent>How can I help you today?</BubbleContent>",
+      "    </Bubble>",
+      "  </MessageContent>",
+      "</Message>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/message"
+  },
+  "Native Select": {
+    "prefix": [
+      "cnx-native-select",
+      "shadcn-x-native-select"
+    ],
+    "body": [
+      "<NativeSelect>",
+      "  <NativeSelectOption value=\"\">Select a fruit</NativeSelectOption>",
+      "  <NativeSelectOption value=\"apple\">Apple</NativeSelectOption>",
+      "  <NativeSelectOption value=\"banana\">Banana</NativeSelectOption>",
+      "  <NativeSelectOption value=\"blueberry\">Blueberry</NativeSelectOption>",
+      "  <NativeSelectOption value=\"pineapple\">Pineapple</NativeSelectOption>",
+      "</NativeSelect>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/native-select"
+  },
+  "Popover (Radix)": {
+    "prefix": [
+      "cnxr-popover",
+      "shadcn-xr-popover"
+    ],
+    "body": [
+      "<Popover>",
+      "  <PopoverTrigger asChild>",
+      "    <Button variant=\"outline\">Open Popover</Button>",
+      "  </PopoverTrigger>",
+      "  <PopoverContent>",
+      "    <PopoverHeader>",
+      "      <PopoverTitle>Title</PopoverTitle>",
+      "      <PopoverDescription>Description text here.</PopoverDescription>",
+      "    </PopoverHeader>",
+      "  </PopoverContent>",
+      "</Popover>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/popover"
+  },
+  "Date Picker (Radix)": {
+    "prefix": [
+      "cnxr-date-picker",
+      "shadcn-xr-date-picker"
+    ],
+    "body": [
+      "<Popover>",
+      "  <PopoverTrigger asChild>",
+      "    <Button",
+      "      variant=\"outline\"",
+      "      data-empty={!date}",
+      "      className=\"w-[280px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground\"",
+      "    >",
+      "      <CalendarIcon />",
+      "      {date ? format(date, \"PPP\") : <span>Pick a date</span>}",
+      "    </Button>",
+      "  </PopoverTrigger>",
+      "  <PopoverContent className=\"w-auto p-0\">",
+      "    <Calendar mode=\"single\" selected={date} onSelect={setDate} />",
+      "  </PopoverContent>",
+      "</Popover>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/date-picker"
+  },
+  "Select Items": {
+    "prefix": [
+      "cns-select",
+      "shadcn-s-select"
+    ],
+    "body": [
+      "const items = [",
+      "  { label: \"Light\", value: \"light\" },",
+      "  { label: \"Dark\", value: \"dark\" },",
+      "  { label: \"System\", value: \"system\" },",
+      "]"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/select"
+  },
+  "Select (Radix)": {
+    "prefix": [
+      "cnxr-select",
+      "shadcn-xr-select"
+    ],
+    "body": [
+      "<Select>",
+      "  <SelectTrigger className=\"w-[180px]\">",
+      "    <SelectValue placeholder=\"Theme\" />",
+      "  </SelectTrigger>",
+      "  <SelectContent>",
+      "    <SelectGroup>",
+      "      <SelectItem value=\"light\">Light</SelectItem>",
+      "      <SelectItem value=\"dark\">Dark</SelectItem>",
+      "      <SelectItem value=\"system\">System</SelectItem>",
+      "    </SelectGroup>",
+      "  </SelectContent>",
+      "</Select>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/radix/select"
+  },
+  "Sidebar": {
+    "prefix": [
+      "cnx-sidebar",
+      "shadcn-x-sidebar"
+    ],
+    "body": [
+      "<Sidebar>",
+      "  <SidebarHeader />",
+      "  <SidebarContent>",
+      "    <SidebarGroup />",
+      "    <SidebarGroup />",
+      "  </SidebarContent>",
+      "  <SidebarFooter />",
+      "</Sidebar>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/sidebar"
+  },
+  "Sidebar Provider": {
+    "prefix": [
+      "cnx-sidebar-provider",
+      "shadcn-x-sidebar-provider"
+    ],
+    "body": [
+      "<SidebarProvider>",
+      "  <AppSidebar />",
+      "  <main>",
+      "    <SidebarTrigger />",
+      "    {children}",
+      "  </main>",
+      "</SidebarProvider>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/sidebar"
+  },
+  "Questionnaire": {
+    "prefix": [
+      "cnx-questionnaire",
+      "shadcn-x-questionnaire"
+    ],
+    "body": [
+      "<Questionnaire items={items} onSubmit={handleSubmit}>",
+      "  <QuestionnaireProgress />",
+      "  {items.map((question) => (",
+      "    <QuestionnaireItem",
+      "      key={question.name}",
+      "      name={question.name}",
+      "      required={question.required}",
+      "    >",
+      "      <QuestionnaireTitle>{question.prompt}</QuestionnaireTitle>",
+      "      <QuestionnaireDescription>",
+      "        {question.description}",
+      "      </QuestionnaireDescription>",
+      "      <QuestionnaireChoices>",
+      "        {question.choices.map((choice) => (",
+      "          <QuestionnaireChoice key={choice.value} value={choice.value}>",
+      "            <span className=\"font-medium\">{choice.label}</span>",
+      "            {\"description\" in choice ? (",
+      "              <span className=\"text-muted-foreground\">",
+      "                {choice.description}",
+      "              </span>",
+      "            ) : null}",
+      "          </QuestionnaireChoice>",
+      "        ))}",
+      "        {\"input\" in question ? (",
+      "          <QuestionnaireInput",
+      "            aria-label={question.input.label}",
+      "            placeholder={question.input.placeholder}",
+      "          />",
+      "        ) : null}",
+      "      </QuestionnaireChoices>",
+      "      <QuestionnaireError />",
+      "    </QuestionnaireItem>",
+      "  ))}",
+      "  <QuestionnaireActions>",
+      "    <QuestionnairePrevious />",
+      "    <QuestionnaireSkip />",
+      "    <QuestionnaireNext />",
+      "    <QuestionnaireSubmit />",
+      "  </QuestionnaireActions>",
+      "</Questionnaire>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/questionnaire"
+  },
+  "Questionnaire Items": {
+    "prefix": [
+      "cns-questionnaire",
+      "shadcn-s-questionnaire"
+    ],
+    "body": [
+      "const items = [",
+      "  {",
+      "    name: \"direction\",",
+      "    required: true,",
+      "    prompt: \"What should we prototype next?\",",
+      "    description: \"Choose a direction or write your own.\",",
+      "    choices: [",
+      "      {",
+      "        value: \"delegation\",",
+      "        label: \"Delegation\",",
+      "        description: \"Show how work moves to a specialist.\",",
+      "      },",
+      "      {",
+      "        value: \"questions\",",
+      "        label: \"Question prompts\",",
+      "        description: \"Show choices while the interface waits.\",",
+      "      },",
+      "      { value: \"both\", label: \"Both together\" },",
+      "    ],",
+      "    input: { label: \"Another answer\", placeholder: \"Type another answer…\" },",
+      "  },",
+      "  {",
+      "    name: \"detail\",",
+      "    required: false,",
+      "    prompt: \"How much detail should it include?\",",
+      "    description: \"Skip this if you are not sure yet.\",",
+      "    choices: [",
+      "      { value: \"focused\", label: \"Focused\" },",
+      "      { value: \"complete\", label: \"Complete flow\" },",
+      "    ],",
+      "  },",
+      "] as const"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/questionnaire"
+  },
+  "Trace": {
+    "prefix": [
+      "cnx-trace",
+      "shadcn-x-trace"
+    ],
+    "body": [
+      "<Trace>",
+      "  <TraceLine>",
+      "    <TraceIcon>",
+      "      <SearchIcon />",
+      "    </TraceIcon>",
+      "    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>",
+      "  </TraceLine>",
+      "</Trace>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/trace"
+  },
+  "Trace Collapsible": {
+    "prefix": [
+      "cnx-trace-collapsible",
+      "shadcn-x-trace-collapsible"
+    ],
+    "body": [
+      "<Trace>",
+      "  <TraceCollapsible>",
+      "    <TraceCollapsibleTrigger>",
+      "      <TraceLine>",
+      "        <TraceIcon>",
+      "          <TerminalIcon />",
+      "        </TraceIcon>",
+      "        <TraceTitle>Ran node --version</TraceTitle>",
+      "      </TraceLine>",
+      "    </TraceCollapsibleTrigger>",
+      "    <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>",
+      "  </TraceCollapsible>",
+      "</Trace>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/trace"
+  },
+  "Message Scroller": {
+    "prefix": [
+      "cnx-message-scroller",
+      "shadcn-x-message-scroller"
+    ],
+    "body": [
+      "<MessageScrollerProvider>",
+      "  <MessageScroller>",
+      "    <MessageScrollerViewport>",
+      "      <MessageScrollerContent>",
+      "        {messages.map((message) => (",
+      "          <MessageScrollerItem",
+      "            key={message.id}",
+      "            messageId={message.id}",
+      "            scrollAnchor={message.role === \"user\"}",
+      "          >",
+      "            <Message />",
+      "          </MessageScrollerItem>",
+      "        ))}",
+      "      </MessageScrollerContent>",
+      "    </MessageScrollerViewport>",
+      "    <MessageScrollerButton />",
+      "  </MessageScroller>",
+      "</MessageScrollerProvider>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/message-scroller"
+  },
+  "Direction": {
+    "prefix": [
+      "cnx-direction",
+      "shadcn-x-direction"
+    ],
+    "body": [
+      "<DirectionProvider direction=\"rtl\">",
+      "  {/* Your app content */}",
+      "</DirectionProvider>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/direction"
+  },
+  "Chart": {
+    "prefix": [
+      "cnx-chart",
+      "shadcn-x-chart"
+    ],
+    "body": [
+      "<ChartContainer config={chartConfig} className=\"min-h-[200px] w-full\">",
+      "  <BarChart accessibilityLayer data={chartData}>",
+      "    <ChartTooltip content={<ChartTooltipContent />} />",
+      "    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />",
+      "  </BarChart>",
+      "</ChartContainer>"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/chart"
+  },
+  "Chart Config": {
+    "prefix": [
+      "cns-chart",
+      "shadcn-s-chart"
+    ],
+    "body": [
+      "const chartConfig = {",
+      "  desktop: {",
+      "    label: \"Desktop\",",
+      "    color: \"#2563eb\",",
+      "  },",
+      "} satisfies ChartConfig"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/chart"
+  },
+  "Toaster": {
+    "prefix": [
+      "cnx-toaster",
+      "shadcn-x-toaster"
+    ],
+    "body": [
+      "<Toaster />"
+    ],
+    "description": "https://ui.shadcn.com/docs/components/base/toast"
+  },
+  "Field Controller": {
+    "prefix": [
+      "cnx-field-controller",
+      "shadcn-x-field-controller"
+    ],
+    "body": [
+      "<Controller",
+      "  name=\"title\"",
+      "  control={form.control}",
+      "  render={({ field, fieldState }) => (",
+      "    <Field data-invalid={fieldState.invalid}>",
+      "      <FieldLabel htmlFor={field.name}>Title</FieldLabel>",
+      "      <Input",
+      "        {...field}",
+      "        id={field.name}",
+      "        aria-invalid={fieldState.invalid}",
+      "        autoComplete=\"off\"",
+      "      />",
+      "      <FieldDescription>Description.</FieldDescription>",
+      "      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}",
+      "    </Field>",
+      "  )}",
+      "/>"
+    ],
+    "description": "https://ui.shadcn.com/docs/forms/react-hook-form"
   }
 }

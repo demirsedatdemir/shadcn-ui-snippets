@@ -1,24 +1,35 @@
 {
   "shadcn/ui help cn": {
-    "prefix": ["cn-help"],
+    "prefix": [
+      "cn-help"
+    ],
     "body": [
       "// cni-[component] e.g. cni-button",
       "import { Button } from \"@/components/ui/button\"",
       "",
-      "// cnx-[component] e.g. cnx-button",
-      "<Button> Submit </Button>",
+      "// cnx-[component] e.g. cnx-button (Base UI, the shadcn/ui default)",
+      "<Button variant=\"outline\">Button</Button>",
+      "",
+      "// cnxr-[component] e.g. cnxr-popover (Radix variant, where the API differs)",
+      "// cns-[component]  e.g. cns-calendar (state / data for the usage snippet)",
+      "// cnp-[component]  e.g. cnp-form (full page)",
       ""
     ]
   },
-
   "shadcn/ui help shadcn": {
-    "prefix": ["shadcn-help"],
+    "prefix": [
+      "shadcn-help"
+    ],
     "body": [
       "// shadcn-i-[component] e.g. shadcn-i-button",
       "import { Button } from \"@/components/ui/button\"",
       "",
-      "// shadcn-x-[component] e.g. shadcn-x-button",
-      "<Button> Submit </Button>",
+      "// shadcn-x-[component] e.g. shadcn-x-button (Base UI, the shadcn/ui default)",
+      "<Button variant=\"outline\">Button</Button>",
+      "",
+      "// shadcn-xr-[component] e.g. shadcn-xr-popover (Radix variant, where the API differs)",
+      "// shadcn-s-[component]  e.g. shadcn-s-calendar (state / data for the usage snippet)",
+      "// shadcn-page-[component] e.g. shadcn-page-form (full page)",
       ""
     ]
   }
